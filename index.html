@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terrance Taylor | IT &amp; Cloud Engineer Portfolio</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
+    .container { max-width: 780px; margin: 0 auto; }
+    header { border-bottom: 1px solid #334155; padding-bottom: 1.5rem; margin-bottom: 2rem; }
+    h1 { font-size: 2rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--accent); font-weight: 600; margin-top: 0.25rem; }
+    .meta { color: var(--muted); font-size: 0.95rem; margin-top: 0.4rem; }
+    section { background: var(--card); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    h2 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 0.75rem; }
+    ul { padding-left: 1.25rem; color: #e2e8f0; }
+    li { margin-bottom: 0.45rem; }
+    .badge { display: inline-block; background: #0284c733; color: var(--accent); border: 1px solid #38bdf855; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.85rem; margin: 0.2rem 0.2rem 0 0; }
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Terrance Taylor</h1>
+      <div class="subtitle">Senior Support Specialist IT &bull; Aspiring Cloud Engineer</div>
+      <div class="meta">Norfolk, VA &bull; Advantage Perspective</div>
+    </header>
+
+    <section>
+      <h2>Cloud &amp; Infrastructure Projects</h2>
+      <ul>
+        <li><strong>Azure Cost Guardrail &amp; Automated VM Cleaner:</strong> Built a $0/month governance pipeline using Azure Cost Management Budgets, RBAC least-privilege scoping, System-Assigned Managed Identities, and a scheduled PowerShell 7.2 Automation Runbook to auto-deallocate idle lab VMs.</li>
+        <li><strong>Serverless Cloud Resume &amp; Portfolio:</strong> Deployed a responsive HTTPS portfolio on Azure Static Web Apps with automated GitHub Actions CI/CD.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <p><strong>Senior Support Specialist IT</strong> &mdash; Volvo Penta (Chesapeake, VA)</p>
+      <ul>
+        <li>Deliver end-to-end technical support, hardware provisioning, and structured incident resolution across enterprise environments.</li>
+        <li>Configure and initialize Cisco Catalyst 9200L network switches and manage endpoint infrastructure.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Certifications &amp; Core Skills</h2>
+      <div>
+        <span class="badge">Microsoft Azure Administrator (AZ-104) &mdash; In Progress</span>
+        <span class="badge">AWS Solutions Architect Associate &mdash; Planned</span>
+        <span class="badge">Azure RBAC &amp; Managed Identities</span>
+        <span class="badge">PowerShell Automation</span>
+        <span class="badge">Cisco Switching &amp; Networking</span>
+        <span class="badge">GitHub Actions CI/CD</span>
+      </div>
+    </section>
+
+    <footer>
+      Hosted on Azure Static Web Apps &bull; Live Views: <strong id="visitor-count">1</strong>
+    </footer>
+  </div>
+</body>
+</html>
