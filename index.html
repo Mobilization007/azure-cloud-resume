@@ -3,64 +3,505 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terrance Taylor | IT &amp; Cloud Engineer Portfolio</title>
+  <title>Terrance Taylor | Cloud &amp; Infrastructure Engineer Portfolio</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --card-hover: #26354d;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --live: #10b981;
+      --live-soft: rgba(16, 185, 129, 0.15);
+      --planned: #f59e0b;
+      --planned-soft: rgba(245, 158, 11, 0.15);
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
-    .container { max-width: 780px; margin: 0 auto; }
-    header { border-bottom: 1px solid #334155; padding-bottom: 1.5rem; margin-bottom: 2rem; }
-    h1 { font-size: 2rem; letter-spacing: -0.02em; }
-    .subtitle { color: var(--accent); font-weight: 600; margin-top: 0.25rem; }
-    .meta { color: var(--muted); font-size: 0.95rem; margin-top: 0.4rem; }
-    section { background: var(--card); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem; }
-    h2 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 0.75rem; }
-    ul { padding-left: 1.25rem; color: #e2e8f0; }
-    li { margin-bottom: 0.45rem; }
-    .badge { display: inline-block; background: #0284c733; color: var(--accent); border: 1px solid #38bdf855; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.85rem; margin: 0.2rem 0.2rem 0 0; }
-    footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 3rem;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+    h1 { font-size: 2.1rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--accent); font-weight: 600; font-size: 1.05rem; margin-top: 0.2rem; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-top: 0.35rem; }
+    .cost-pill {
+      background: var(--live-soft);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .section-lead {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Interactive Corporate Landing Zone Diagram */
+    .lz-subscription {
+      border: 1px dashed #475569;
+      border-radius: 10px;
+      padding: 1.1rem;
+      background: rgba(15, 23, 42, 0.7);
+    }
+    .lz-sub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.9rem;
+    }
+    .lz-control-plane {
+      margin-bottom: 1rem;
+    }
+    .lz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+    }
+    .arch-node {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+    .arch-node:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .arch-node.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      background: #1e3148;
+    }
+    .node-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .node-layer {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .status-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .status-live { background: var(--live-soft); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .status-planned { background: var(--planned-soft); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .node-title { font-weight: 700; font-size: 0.98rem; }
+    .node-sub { font-size: 0.82rem; color: var(--muted); }
+
+    /* Architecture Inspector Panel */
+    .inspector {
+      margin-top: 1.15rem;
+      background: #0f172a;
+      border: 1px solid #38bdf844;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.2rem;
+    }
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .inspector-title { font-size: 1.08rem; font-weight: 700; color: #fff; }
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    .inspector-box {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.8rem;
+    }
+    .inspector-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .inspector-text { font-size: 0.88rem; color: #e2e8f0; }
+
+    /* Stage 1 Case Study */
+    .case-study-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .cs-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem;
+    }
+    .cs-card h3 {
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 0.45rem;
+    }
+    .cs-card p, .cs-card li {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+    .cs-card ul { padding-left: 1.15rem; margin-top: 0.35rem; }
+    .cs-card li { margin-bottom: 0.35rem; }
+    code {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #7dd3fc;
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+    }
+
+    /* Standard Lists & Badges */
+    ul.clean-list { padding-left: 1.25rem; color: #e2e8f0; }
+    ul.clean-list li { margin-bottom: 0.55rem; font-size: 0.93rem; }
+    .badge-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.5rem; }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+    footer strong { color: var(--accent); }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Terrance Taylor</h1>
-      <div class="subtitle">Senior Support Specialist IT &bull; Aspiring Cloud Engineer</div>
-      <div class="meta">Norfolk, VA &bull; Advantage Perspective</div>
+      <div>
+        <h1>Terrance Taylor</h1>
+        <div class="subtitle">Senior Support Specialist IT &bull; Cloud &amp; Infrastructure Engineer</div>
+        <div class="meta">Norfolk, VA &bull; Advantage Perspective Cloud Lab</div>
+      </div>
+      <div class="cost-pill">Architecture Operating Cost: $0.00 / mo</div>
     </header>
 
+    <!-- Interactive Corporate Landing Zone Architecture -->
     <section>
-      <h2>Cloud &amp; Infrastructure Projects</h2>
-      <ul>
-        <li><strong>Azure Cost Guardrail &amp; Automated VM Cleaner:</strong> Built a $0/month governance pipeline using Azure Cost Management Budgets, RBAC least-privilege scoping, System-Assigned Managed Identities, and a scheduled PowerShell 7.2 Automation Runbook to auto-deallocate idle lab VMs.</li>
-        <li><strong>Serverless Cloud Resume &amp; Portfolio:</strong> Deployed a responsive HTTPS portfolio on Azure Static Web Apps with automated GitHub Actions CI/CD.</li>
+      <h2>Interactive Corporate Landing Zone</h2>
+      <p class="section-lead">
+        Modeled after Microsoft's Cloud Adoption Framework. Click any layer below to inspect the deployed Azure resources, RBAC boundaries, and FinOps guardrails.
+      </p>
+
+      <div class="lz-subscription">
+        <div class="lz-sub-header">
+          <span>Subscription: <strong>AdvantagePerspective-dev-lab</strong></span>
+          <span>Region: <strong>East US 2</strong></span>
+        </div>
+
+        <!-- Control Plane -->
+        <div class="lz-control-plane">
+          <button type="button" class="arch-node active" data-node="governance" style="width:100%;">
+            <div class="node-top">
+              <span class="node-layer">Management &amp; Governance Control Plane</span>
+              <span class="status-tag status-live">Live &bull; Stage 1</span>
+            </div>
+            <div class="node-title">Microsoft Entra ID RBAC + Azure Policy SKU Guardrails + $1.00 FinOps Budget</div>
+            <div class="node-sub">Group-based least privilege (<code>SG-AZ-Cloud-Engineers</code>) &amp; preventative policy enforcement (<code>Enforce-Budget-VM-SKUs</code>)</div>
+          </button>
+        </div>
+
+        <!-- Workload Spokes -->
+        <div class="lz-grid">
+          <button type="button" class="arch-node" data-node="finops">
+            <div class="node-top">
+              <span class="node-layer">Platform Ops Spoke</span>
+              <span class="status-tag status-live">Live</span>
+            </div>
+            <div class="node-title">Automated VM Cleaner</div>
+            <div class="node-sub"><code>rg-lab-guardrails</code> &bull; PowerShell 7.2 Runbook &amp; Managed Identity</div>
+          </button>
+
+          <button type="button" class="arch-node" data-node="webapp">
+            <div class="node-top">
+              <span class="node-layer">Application Spoke</span>
+              <span class="status-tag status-live">Live &bull; Stage 2</span>
+            </div>
+            <div class="node-title">Serverless Cloud Portfolio</div>
+            <div class="node-sub"><code>rg-cloud-portfolio</code> &bull; Static Web App + Table Storage API</div>
+          </button>
+
+          <button type="button" class="arch-node" data-node="network">
+            <div class="node-top">
+              <span class="node-layer">Connectivity Spoke</span>
+              <span class="status-tag status-planned">Stage 3 Next</span>
+            </div>
+            <div class="node-title">Hub-and-Spoke VNet</div>
+            <div class="node-sub">VNet Peering, NSG Firewall Rules &amp; Storage Service Endpoints</div>
+          </button>
+
+          <button type="button" class="arch-node" data-node="secops">
+            <div class="node-top">
+              <span class="node-layer">SecOps &amp; IaC</span>
+              <span class="status-tag status-planned">Stage 4&ndash;5</span>
+            </div>
+            <div class="node-title">Alerting &amp; Bicep CI/CD</div>
+            <div class="node-sub">Activity Log Security Alerts, Bicep Templates &amp; OIDC Auth</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Architecture Inspector -->
+      <div class="inspector" id="arch-inspector">
+        <div class="inspector-header">
+          <div class="inspector-title" id="ins-title">Management &amp; Governance Control Plane</div>
+          <span class="status-tag status-live" id="ins-status">Deployed &amp; Verified</span>
+        </div>
+        <p class="inspector-text" id="ins-summary">
+          Separates administrative ownership from daily engineering operations using Entra ID security groups and preventative Azure Policy rules at the subscription boundary.
+        </p>
+        <div class="inspector-grid">
+          <div class="inspector-box">
+            <div class="inspector-label">Corporate Design Principle</div>
+            <div class="inspector-text" id="ins-principle">Never assign RBAC roles to individual users or operate day-to-day as Subscription Owner. Enforce hard cost and compliance guardrails before resources deploy.</div>
+          </div>
+          <div class="inspector-box">
+            <div class="inspector-label">Deployed Resources &amp; Scope</div>
+            <div class="inspector-text" id="ins-resources">Entra ID Group <code>SG-AZ-Cloud-Engineers</code> (Subscription <code>Reader</code> + <code>rg-cloud-portfolio</code> <code>Contributor</code>), Policy <code>Enforce-Budget-VM-SKUs</code>, and <code>lab-monthly-guardrail</code> ($1.00/mo).</div>
+          </div>
+          <div class="inspector-box">
+            <div class="inspector-label">AZ-104 Domains &amp; Verification</div>
+            <div class="inspector-text" id="ins-verify">Verified via dry-run VM deployment: non-B-series SKUs immediately fail validation with <code>RequestDisallowedByPolicy</code> at $0.00 cost.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 1 Case Study -->
+    <section>
+      <h2>Case Study: Stage 1 Corporate Identity, RBAC &amp; Policy Guardrails</h2>
+      <p class="section-lead">
+        How a real cloud platform team prevents privilege creep and runaway compute spend on a shared Azure subscription.
+      </p>
+      <div class="case-study-grid">
+        <div class="cs-card">
+          <h3>1. The Operational Challenge</h3>
+          <p>
+            In unrestricted cloud environments, engineers routinely work with broad <code>Owner</code> permissions and can accidentally deploy high-cost virtual machines (such as D-series or E-series instances) that exhaust budgets overnight.
+          </p>
+        </div>
+        <div class="cs-card">
+          <h3>2. Enterprise Controls Implemented</h3>
+          <ul>
+            <li>Created Entra ID Security Group <code>SG-AZ-Cloud-Engineers</code> and onboarded a dedicated <code>Cloud Ops Engineer</code> account.</li>
+            <li>Granted subscription-wide <code>Reader</code> visibility while scoping <code>Contributor</code> rights strictly to <code>rg-cloud-portfolio</code>.</li>
+            <li>Assigned Azure Policy <code>Enforce-Budget-VM-SKUs</code> restricting compute deployments to <code>Standard_B1s</code>, <code>Standard_B2ts_v2</code>, and <code>Standard_B2s</code>.</li>
+          </ul>
+        </div>
+        <div class="cs-card">
+          <h3>3. Verification &amp; Business Impact</h3>
+          <ul>
+            <li><strong>Preventative Enforcement:</strong> Attempted deployment of a <code>Standard_D2s_v5</code> VM was blocked at validation with <code>RequestDisallowedByPolicy</code>.</li>
+            <li><strong>Zero Blast Radius:</strong> Operations engineers can build and deploy inside their assigned workload resource group without altering governance policies or budgets.</li>
+            <li><strong>Total Cost:</strong> $0.00/month using native Entra ID and Azure Policy capabilities.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Engineering Projects -->
+    <section>
+      <h2>Additional Production Lab Builds</h2>
+      <ul class="clean-list">
+        <li>
+          <strong>Automated FinOps VM Cleaner (<code>aa-vm-cleaner-ap</code>):</strong> Configured an Azure Automation Account with a <strong>System-Assigned Managed Identity</strong> (zero stored credentials) scoped with <code>Virtual Machine Contributor</code> RBAC and a scheduled PowerShell 7.2 Runbook (<code>Stop-RunningLabVMs</code>) running every 2 hours to auto-deallocate idle lab VMs within Azure's 500-minute free tier.
+        </li>
+        <li>
+          <strong>Serverless Cloud Resume &amp; Visitor Counter (<code>swa-cloud-resume-ap</code>):</strong> Built a full-stack HTTPS portfolio hosted on Azure Static Web Apps (Free tier) with automated GitHub Actions CI/CD, backed by a Node.js Managed Function (<code>/api/counter</code>) and Azure Table Storage (<code>stresumeap</code>) tracking live page views.
+        </li>
       </ul>
     </section>
 
+    <!-- Experience -->
     <section>
       <h2>Experience</h2>
       <p><strong>Senior Support Specialist IT</strong> &mdash; Volvo Penta (Chesapeake, VA)</p>
-      <ul>
-        <li>Deliver end-to-end technical support, hardware provisioning, and structured incident resolution across enterprise environments.</li>
-        <li>Configure and initialize Cisco Catalyst 9200L network switches and manage endpoint infrastructure.</li>
+      <ul class="clean-list" style="margin-top:0.5rem;">
+        <li>Deliver tier-2/3 technical support, hardware lifecycle provisioning, and structured ticket-driven incident resolution across enterprise environments.</li>
+        <li>Configure and initialize Cisco Catalyst 9200L network switches via console/CLI and maintain endpoint reliability.</li>
       </ul>
     </section>
 
+    <!-- Certifications & Skills -->
     <section>
-      <h2>Certifications &amp; Core Skills</h2>
-      <div>
+      <h2>Certifications &amp; Core Technical Skills</h2>
+      <div class="badge-wrap">
         <span class="badge">Microsoft Azure Administrator (AZ-104) &mdash; In Progress</span>
         <span class="badge">AWS Solutions Architect Associate &mdash; Planned</span>
-        <span class="badge">Azure RBAC &amp; Managed Identities</span>
-        <span class="badge">PowerShell Automation</span>
-        <span class="badge">Cisco Switching &amp; Networking</span>
+        <span class="badge">Entra ID &amp; Least-Privilege RBAC</span>
+        <span class="badge">Azure Policy &amp; FinOps Governance</span>
+        <span class="badge">PowerShell 7.2 &amp; Managed Identities</span>
+        <span class="badge">Azure Static Web Apps &amp; Table Storage</span>
+        <span class="badge">Cisco Catalyst Switching</span>
         <span class="badge">GitHub Actions CI/CD</span>
       </div>
     </section>
 
     <footer>
-      Hosted on Azure Static Web Apps &bull; Live Views: <strong id="visitor-count">1</strong>
+      Hosted on Azure Static Web Apps (Free Tier) &bull; Live Views: <strong id="visitor-count">1</strong>
     </footer>
   </div>
+
+  <script>
+    const architectureData = {
+      governance: {
+        title: "Management & Governance Control Plane",
+        status: "Deployed & Verified",
+        statusClass: "status-live",
+        summary: "Separates administrative ownership from daily engineering operations using Entra ID security groups and preventative Azure Policy rules at the subscription boundary.",
+        principle: "Never assign RBAC roles to individual users or operate day-to-day as Subscription Owner. Enforce hard cost and compliance guardrails before resources deploy.",
+        resources: "Entra ID Group SG-AZ-Cloud-Engineers (Subscription Reader + rg-cloud-portfolio Contributor), Policy Enforce-Budget-VM-SKUs, and lab-monthly-guardrail ($1.00/mo).",
+        verify: "Verified via dry-run VM deployment: non-B-series SKUs immediately fail validation with RequestDisallowedByPolicy at $0.00 cost."
+      },
+      finops: {
+        title: "Platform Operations Spoke: Automated FinOps VM Cleaner",
+        status: "Deployed & Verified",
+        statusClass: "status-live",
+        summary: "Eliminates accidental idle compute charges by scanning the subscription every 2 hours and deallocating any running virtual machines automatically.",
+        principle: "Authenticate automation workloads with System-Assigned Managed Identities instead of hardcoded secrets or service principal passwords.",
+        resources: "Resource Group rg-lab-guardrails, Automation Account aa-vm-cleaner-ap, Virtual Machine Contributor RBAC role, and PowerShell 7.2 Runbook Stop-RunningLabVMs.",
+        verify: "Scheduled job Every-2-Hours-VM-Cleanup verified in Azure Automation Jobs output within the 500-minute/month free tier."
+      },
+      webapp: {
+        title: "Application Spoke: Serverless Portfolio & Table Storage API",
+        status: "Deployed & Verified",
+        statusClass: "status-live",
+        summary: "Delivers this HTTPS web application with a serverless Node.js backend API and NoSQL key-value persistence at effectively $0.00/month.",
+        principle: "Keep database connection strings out of client-side code by routing browser requests through server-side Managed Functions environment variables.",
+        resources: "Resource Group rg-cloud-portfolio, Static Web App swa-cloud-resume-ap, Managed Function /api/counter, and Storage Account stresumeap (VisitorCounter table).",
+        verify: "Every commit to Mobilization007/azure-cloud-resume triggers GitHub Actions CI/CD and increments the live VisitorCounter entity in East US 2."
+      },
+      network: {
+        title: "Connectivity Spoke: Hub-and-Spoke Enterprise Network",
+        status: "Planned &bull; Stage 3",
+        statusClass: "status-planned",
+        summary: "Upcoming lab implementing segmented virtual networks, VNet peering, stateful NSG firewall rules, and private Storage Service Endpoints.",
+        principle: "Isolate shared infrastructure in a central Hub VNet and restrict storage accounts so they reject public internet traffic outside approved subnets.",
+        resources: "Planned: vnet-hub, vnet-spoke-app, Network Security Groups (NSGs), and Service Endpoint restriction on stresumeap ($0.00/mo).",
+        verify: "Will validate private subnet access and block unauthorized external requests via Storage Firewall rules."
+      },
+      secops: {
+        title: "SecOps Monitoring & Infrastructure-as-Code Pipeline",
+        status: "Planned &bull; Stage 4&ndash;5",
+        statusClass: "status-planned",
+        summary: "Upcoming stages adding real-time Azure Monitor Activity Log alerts, declarative Bicep templates, and secretless GitHub OIDC deployments.",
+        principle: "Define infrastructure declaratively as code and audit every administrative write or delete operation across the subscription.",
+        resources: "Planned: Azure Monitor Activity Log Alerts, Action Groups, main.bicep templates, and Entra ID Federated Credentials (OIDC).",
+        verify: "Will trigger automated email alerts on RBAC/resource changes and deploy infrastructure directly from GitHub Actions without stored secrets."
+      }
+    };
+
+    document.querySelectorAll(".arch-node").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".arch-node").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+
+        const item = architectureData[btn.dataset.node];
+        document.getElementById("ins-title").textContent = item.title;
+        const statusEl = document.getElementById("ins-status");
+        statusEl.innerHTML = item.status;
+        statusEl.className = "status-tag " + item.statusClass;
+        document.getElementById("ins-summary").textContent = item.summary;
+        document.getElementById("ins-principle").textContent = item.principle;
+        document.getElementById("ins-resources").textContent = item.resources;
+        document.getElementById("ins-verify").textContent = item.verify;
+      });
+    });
+
+    async function updateVisitorCount() {
+      const countEl = document.getElementById("visitor-count");
+      try {
+        const response = await fetch("/api/counter");
+        if (!response.ok) throw new Error("API error");
+        const data = await response.json();
+        countEl.textContent = data.count;
+      } catch (err) {
+        console.error("Counter fetch failed:", err);
+      }
+    }
+    updateVisitorCount();
+  </script>
 </body>
 </html>
